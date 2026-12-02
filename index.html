@@ -1,320 +1,2223 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TTTN3133 Secure Programming Group e-Portfolio</title>
-<meta name="description" content="Group e-Portfolio for TTTN3133 Secure Programming: labs, projects, reflection, skills and resources.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f8fafc; --surface:#ffffff; --navy:#0f2342; --text:#334155; --muted:#64748b;
-  --line:#e2e8f0; --blue:#1d4ed8; --blue-dark:#1e40af; --blue-soft:#eff6ff;
-  --font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
-  --radius:12px; --shadow:0 1px 2px rgba(15,35,66,.05),0 4px 12px rgba(15,35,66,.05);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.7;font-size:1rem;-webkit-font-smoothing:antialiased}
-h1,h2,h3{color:var(--navy);line-height:1.2;margin:0;letter-spacing:-.02em}
-a{color:var(--blue)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--blue);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
-.skip:focus{left:8px}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-/* navigation */
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
-.brand{font-weight:700;color:var(--navy);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
-nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;overflow-x:auto}
-nav ul a{display:block;padding:8px 14px;border-radius:8px;color:var(--text);text-decoration:none;font-weight:500;font-size:.94rem;white-space:nowrap;transition:background .2s,color .2s}
-nav ul a:hover{background:var(--blue-soft);color:var(--blue)}
+    <title>WannaCry | OmniShop Security e-Portfolio</title>
 
-/* hero */
-header.hero{background-color:var(--surface);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;border-bottom:1px solid var(--line);padding:88px 0 80px}
-.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:700;margin-bottom:18px}
-.hero .intro{max-width:54ch;color:var(--text);font-size:1.08rem;margin:0 0 28px}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--blue);background:var(--blue);color:#fff;transition:background .2s,transform .2s}
-.btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
-.btn.ghost{background:var(--surface);color:var(--blue)}
-.btn.ghost:hover{background:var(--blue-soft)}
-.details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;margin:0}
-.details div+div{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
-.details dt{font-size:.85rem;color:var(--muted);font-weight:500}
-.details dd{margin:2px 0 0;color:var(--navy);font-weight:600}
+    <meta name="description"
+        content="TTTN3133 OmniShop security case study and demonstrations">
 
-/* sections */
-section{padding:72px 0}
-section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.head{margin-bottom:32px}
-.head h2{font-size:clamp(1.6rem,3.2vw,2.1rem);font-weight:700}
-.head p{margin:10px 0 0;color:var(--muted);max-width:62ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(15,35,66,.06),0 10px 24px rgba(15,35,66,.08)}
-.card .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{font-size:1.1rem}
-.card p{margin:0;font-size:.95rem}
-.badge{align-self:flex-start;background:var(--blue-soft);color:var(--blue-dark);border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600}
-.person dl{margin:6px 0 0;font-size:.93rem}
-.person dt{color:var(--muted);font-size:.82rem;font-weight:500;margin-top:8px}
-.person dd{margin:0}
-.video{position:relative;aspect-ratio:16/9;background:#0f172a}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.reflection{border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}
-.card .btn{align-self:flex-start;margin-top:auto}
-.placeholder{border:1.5px dashed #cbd5e1;border-radius:var(--radius);background:var(--bg);padding:48px 24px;text-align:center;color:var(--muted)}
-section.alt .placeholder{background:var(--bg)}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 28px;margin-bottom:24px}
-.panel h3{font-size:1.1rem;margin-bottom:8px}
-.panel p{margin:6px 0}
-.reflection-text{max-width:70ch;font-size:1.05rem}
-.list{margin:0;padding-left:20px}
-.list li{margin:6px 0}
-footer{background:var(--navy);color:#cbd5e1;padding:40px 0;font-size:.92rem}
-footer .wrap{display:grid;gap:6px}
-footer strong{color:#fff;font-weight:600}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-@media (max-width:820px){
-  .hero .wrap{grid-template-columns:1fr;gap:32px}
-  header.hero{padding:56px 0 52px}
-  section{padding:56px 0}
-  nav .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:10px;padding-bottom:4px}
-  nav ul{width:100%;padding-bottom:6px}
-  html{scroll-padding-top:104px}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    <style>
 
-/* ---- visual refinements ---- */
-body{background:#f5f8fc}
-::selection{background:#bfdbfe;color:var(--navy)}
-.brand{display:flex;align-items:center;gap:10px}
-.brand::before{content:"";width:20px;height:24px;background:linear-gradient(160deg,#2563eb,#1e3a8a);clip-path:polygon(50% 0,100% 18%,100% 55%,50% 100%,0 55%,0 18%)}
-header.hero{background-image:radial-gradient(60% 90% at 92% 0%,rgba(37,99,235,.12),transparent 70%),linear-gradient(#e9eef6 1px,transparent 1px),linear-gradient(90deg,#e9eef6 1px,transparent 1px);background-size:auto,48px 48px,48px 48px;padding:112px 0 104px}
-.hero h1{font-size:clamp(2.4rem,5.6vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-bottom:22px}
-.hero h1::after{content:"";display:block;width:64px;height:4px;border-radius:4px;background:var(--blue);margin-top:24px}
-.hero .intro{font-size:1.12rem;line-height:1.75}
-.details{border-top:4px solid var(--blue);padding:30px;box-shadow:0 2px 4px rgba(15,35,66,.05),0 18px 40px rgba(15,35,66,.08)}
-section{padding:88px 0}
-.head h2::after{content:"";display:block;width:44px;height:3px;border-radius:3px;background:var(--blue);margin-top:14px}
-.head{margin-bottom:40px}
-.card{border-radius:16px}
-.card:hover{border-color:#bfdbfe}
-.card .body{padding:26px;gap:12px}
-.card h3{font-size:1.15rem}
-.video{border-bottom:1px solid var(--line)}
-.pr{display:flex;align-items:center;gap:12px}
-.avatar{width:46px;height:46px;border-radius:50%;background:var(--blue-soft);color:var(--blue-dark);border:1px solid #dbeafe;display:grid;place-items:center;font-weight:700;font-size:.95rem;letter-spacing:.02em}
-.btn{box-shadow:0 2px 6px rgba(29,78,216,.22)}
-.btn.ghost{box-shadow:none;border-color:#bfdbfe}
-.panel{border-left:4px solid var(--blue)}
-.reflection-text{font-size:1.15rem;line-height:1.85;color:var(--navy);border-left:4px solid #bfdbfe;padding-left:24px;max-width:72ch}
-.placeholder{border-radius:16px;background:var(--surface)}
-footer{border-top:4px solid var(--blue);padding:44px 0}
-@media (max-width:820px){header.hero{padding:64px 0 56px}section{padding:60px 0}}
-</style>
+        /* ==================================================
+           1. GLOBAL STYLES
+        ================================================== */
+
+        :root {
+            --navy: #101e38;
+            --ink: #172b48;
+            --muted: #586b83;
+            --blue: #245bd6;
+            --line: #dce5f0;
+            --paper: #f4f7fb;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            font: 15px/1.65 Inter, system-ui, sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+        }
+
+        a {
+            color: var(--blue);
+        }
+
+        a:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 4px;
+        }
+
+        h1, h2, h3, p {
+            margin: 0;
+        }
+
+        h2 {
+            font-size: clamp(25px, 3vw, 34px);
+            letter-spacing: -.04em;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: 17px;
+            line-height: 1.35;
+        }
+
+        p {
+            color: var(--muted);
+        }
+
+        .wrap {
+            max-width: 1160px;
+            margin: auto;
+            padding: 0 28px;
+        }
+
+        .skip {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .skip:focus {
+            left: 10px;
+            top: 10px;
+            z-index: 99;
+            background: white;
+            padding: 12px;
+        }
+
+
+        /* ==================================================
+           2. NAVIGATION BAR
+        ================================================== */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #ffffff;
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 68px;
+        }
+
+        .brand {
+            font-weight: 800;
+            color: var(--navy);
+            text-decoration: none;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand svg {
+            color: var(--blue);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 4px;
+            padding: 0;
+            margin: 0;
+            overflow: auto;
+        }
+
+        nav li a {
+            display: block;
+            white-space: nowrap;
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 10px 9px;
+            border-radius: 8px;
+        }
+
+        nav li a:hover {
+            background: #eaf1ff;
+            color: var(--blue);
+        }
+
+
+        /* ==================================================
+           3. HERO / HOME SECTION
+        ================================================== */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(
+                    ellipse at 90% 10%,
+                    #214b82 0,
+                    transparent 55%
+                ),
+                linear-gradient(125deg, #0b172d, #132b4d);
+            color: white;
+            padding: 70px 0 0;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(#ffffff09 1px, transparent 1px),
+                linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+        }
+
+        .hero .wrap {
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .eyebrow,
+        .kicker {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            color: var(--blue);
+        }
+
+        .hero .eyebrow {
+            color: #a5c8ff;
+        }
+
+        .hero h1 {
+            font-size: clamp(52px, 8vw, 88px);
+            letter-spacing: -.07em;
+            line-height: 1.05;
+            margin: 12px 0;
+        }
+
+        .hero h1 span {
+            color: #8bb9ff;
+        }
+
+        .hero h2 {
+            font-size: clamp(19px, 2.5vw, 27px);
+            letter-spacing: -.025em;
+            color: #e2edff;
+            max-width: 540px;
+        }
+
+        .hero p {
+            color: #bdcde2;
+            max-width: 570px;
+            margin-top: 18px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 17px;
+            border-radius: 8px;
+            background: #3974ee;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            background: #245bd6;
+        }
+
+        .btn.secondary {
+            background: transparent;
+            border: 1px solid #7793b8;
+            color: white;
+        }
+
+        .details {
+            background: #ffffff0c;
+            border: 1px solid #ffffff26;
+            border-radius: 18px;
+            padding: 22px 25px;
+            margin: 0;
+            backdrop-filter: blur(8px);
+        }
+
+        .details dt {
+            color: #a9bfdb;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        .details dd {
+            margin: 2px 0 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .details dd:last-child {
+            margin-bottom: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-top: 48px;
+            border-top: 1px solid #ffffff26;
+        }
+
+        .stat {
+            padding: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat + .stat {
+            border-left: 1px solid #ffffff26;
+            padding-left: 25px;
+        }
+
+        .stat strong {
+            font-size: 30px;
+            color: #a5c8ff;
+            line-height: 1;
+        }
+
+        .stat span {
+            font-size: 13px;
+            color: #d3e0f2;
+        }
+
+
+        /* ==================================================
+           4. GENERAL SECTION STYLES
+        ================================================== */
+
+        section {
+            padding: 54px 0;
+        }
+
+        .alt {
+            background: white;
+            border-block: 1px solid var(--line);
+        }
+
+        .head {
+            margin-bottom: 24px;
+        }
+
+        .head .kicker {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .head p {
+            margin-top: 8px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px #132b4d08;
+        }
+
+        .icon {
+            width: 23px;
+            height: 23px;
+            flex: none;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .iconbox {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            background: #e5efff;
+            color: var(--blue);
+            border-radius: 11px;
+            margin-bottom: 13px;
+        }
+
+
+        /* ==================================================
+           5. GROUP MEMBERS
+        ================================================== */
+
+        .members {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .member {
+            padding: 22px 16px;
+            text-align: center;
+            border-top: 3px solid #3974ee;
+        }
+
+        .avatar {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 12px;
+            display: grid;
+            place-items: center;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #e0edff, #f1f6ff);
+            color: #245bd6;
+            font-weight: 800;
+            font-size: 19px;
+        }
+
+        .member h3 {
+            font-size: 13px;
+            min-height: 36px;
+        }
+
+        .matric {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 5px 0 12px;
+        }
+
+        .role {
+            border-top: 1px solid var(--line);
+            padding-top: 12px;
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+
+        /* ==================================================
+           6. PROBLEM STATEMENT & OBJECTIVES
+        ================================================== */
+
+        .problem-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .problem-card {
+            padding: 20px;
+            background: #f7faff;
+        }
+
+        .problem-card p {
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .objectives {
+            margin-top: 24px;
+            padding: 18px 22px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            display: grid;
+            grid-template-columns: 150px repeat(4, 1fr);
+            align-items: center;
+            gap: 12px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .step b {
+            color: var(--blue);
+            background: #eaf1ff;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+        }
+
+
+        /* ==================================================
+           7. VULNERABILITY CASE STUDY
+        ================================================== */
+
+        .cases {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .case {
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .case:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px #132b4d14;
+        }
+
+        .video {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background:
+                radial-gradient(
+                    ellipse at 75% 10%,
+                    #244a7a,
+                    transparent 65%
+                ),
+                #101e38;
+            display: grid;
+            place-items: center;
+            color: white;
+        }
+
+        .video iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-placeholder {
+            text-align: center;
+            color: #d4e2f7;
+        }
+
+        .play {
+            display: grid;
+            place-items: center;
+            width: 54px;
+            height: 54px;
+            border: 1px solid #ffffff65;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            background: #ffffff12;
+        }
+
+        .video-placeholder small {
+            display: block;
+            color: #a9bfdb;
+            font-size: 12px;
+        }
+
+        .video-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: #ffffff15;
+            border: 1px solid #ffffff25;
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .08em;
+        }
+
+        .case-body {
+            padding: 22px;
+        }
+
+        .case-body h3 {
+            font-size: 19px;
+            min-height: 50px;
+        }
+
+        .presenter {
+            font-size: 12px;
+            margin: 5px 0 15px;
+        }
+
+        .fact {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            align-items: flex-start;
+        }
+
+        .fact .icon {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            color: var(--blue);
+        }
+
+        .fact strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .fact p {
+            font-size: 13px;
+        }
+
+        .fix {
+            background: #edf4ff;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 15px;
+        }
+
+        .note {
+            font-size: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+
+        /* ==================================================
+           8. REFLECTION & LEARNING JOURNEY
+        ================================================== */
+
+        .journey {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .takeaway {
+            background: linear-gradient(145deg, #12233e, #204b80);
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+        }
+
+        .takeaway .icon {
+            color: #a5c8ff;
+            width: 32px;
+            height: 32px;
+            margin-bottom: 12px;
+        }
+
+        .takeaway h3 {
+            font-size: 23px;
+            letter-spacing: -.03em;
+        }
+
+        .takeaway p {
+            color: #c5d7ee;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .timeline {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .timeline li {
+            position: relative;
+            padding: 0 0 18px 43px;
+            border-left: 2px solid #dce8fa;
+            margin-left: 15px;
+        }
+
+        .timeline li:last-child {
+            padding-bottom: 0;
+            border-color: transparent;
+        }
+
+        .timeline b {
+            position: absolute;
+            left: -16px;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: #e7efff;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--blue);
+            font-size: 11px;
+        }
+
+        .timeline p {
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+
+        /* ==================================================
+           9. RESOURCES
+        ================================================== */
+
+        .resources {
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .resource {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 18px;
+        }
+
+        .resource .iconbox {
+            margin: 0;
+            flex: none;
+        }
+
+        .resource h3 {
+            font-size: 14px;
+        }
+
+        .resource p {
+            font-size: 12px;
+        }
+
+        .pending {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .support {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .support article {
+            padding: 20px;
+        }
+
+        .support p,
+        .support li {
+            font-size: 13px;
+        }
+
+        .support ul {
+            padding-left: 18px;
+            margin: 8px 0 0;
+        }
+
+        .support p {
+            margin-top: 8px;
+        }
+
+
+        /* ==================================================
+           10. FOOTER
+        ================================================== */
+
+        footer {
+            background: #101e38;
+            color: #d2dff0;
+            padding: 24px 0;
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 12px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+
+        /* ==================================================
+           11. RESPONSIVE DESIGN
+        ================================================== */
+
+        @media (max-width: 1000px) {
+
+            nav .wrap {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                padding-top: 10px;
+            }
+
+            nav ul {
+                width: 100%;
+            }
+
+            .hero-grid {
+                gap: 28px;
+            }
+
+            .members {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .objectives {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .objectives h3 {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .wrap {
+                padding: 0 18px;
+            }
+
+            .hero {
+                padding-top: 42px;
+            }
+
+            .hero-grid,
+            .problem-grid,
+            .cases,
+            .journey,
+            .resources,
+            .support {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                margin-top: 28px;
+            }
+
+            .stat {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .stat + .stat {
+                padding-left: 12px;
+            }
+
+            .stat span {
+                font-size: 11px;
+            }
+
+            .objectives {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            section {
+                padding: 38px 0;
+            }
+
+            .member {
+                padding: 15px 10px;
+            }
+
+            .case-body h3 {
+                min-height: 0;
+            }
+
+            .journey {
+                gap: 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
 </head>
+
+
 <body>
-<a class="skip" href="#labs">Skip to content</a>
 
-<nav aria-label="Main navigation">
-  <div class="wrap">
-    <a class="brand" href="#home">TTTN3133 e-Portfolio</a>
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#labs">Labs</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#reflection">Reflection</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#resources">Resources</a></li>
-    </ul>
-  </div>
-</nav>
+    <a class="skip" href="#members">Skip to content</a>
 
-<header class="hero" id="home">
-  <div class="wrap">
-    <div>
-      <h1>Secure Programming e-Portfolio</h1>
-      <p class="intro">[WRITE YOUR INTRO] Replace this text with 2–3 sentences describing the scenario your group worked on.</p>
-      <div class="actions">
-        <a class="btn" href="#projects">View Projects</a>
-        <a class="btn ghost" href="#labs">View Labs</a>
-      </div>
-    </div>
-    <dl class="details">
-      <div><dt>Programme</dt><dd>TTTN3133 Secure Programming</dd></div>
-      <div><dt>Instructor</dt><dd>TS. DR. NUR HANIS SABRINA BINTI SUHAIMI</dd></div>
-    </dl>
-  </div>
-</header>
 
-<main>
-<section id="members" aria-labelledby="members-h">
-  <div class="wrap">
-    <div class="head"><h2 id="members-h">Group Members</h2></div>
-    <div class="grid">
-      <article class="card"><div class="body person">
-        <div class="pr"><span class="avatar" aria-hidden="true">NU</span><span class="badge">A212603</span></div>
-        <h3>NURAIN UMAIRAH BINTI ABDUL KADIR</h3>
-        <dl><dt>Role</dt><dd>[Your Role]</dd><dt>Contribution</dt><dd>[Contribution]</dd></dl>
-      </div></article>
-      <article class="card"><div class="body person">
-        <div class="pr"><span class="avatar" aria-hidden="true">NA</span><span class="badge">A212411</span></div>
-        <h3>NUR AINA NABIHA BINTI MUHD HISHAM</h3>
-        <dl><dt>Role</dt><dd>[Your Role]</dd><dt>Contribution</dt><dd>[Contribution]</dd></dl>
-      </div></article>
-      <article class="card"><div class="body person">
-        <div class="pr"><span class="avatar" aria-hidden="true">NA</span><span class="badge">A212611</span></div>
-        <h3>NOR AUNI BINTI AZHAR</h3>
-        <dl><dt>Role</dt><dd>[Your Role]</dd><dt>Contribution</dt><dd>[Contribution]</dd></dl>
-      </div></article>
-      <article class="card"><div class="body person">
-        <div class="pr"><span class="avatar" aria-hidden="true">DI</span><span class="badge">A209766</span></div>
-        <h3>DAMIA IRDINA BINTI MOHD HAFIZ</h3>
-        <dl><dt>Role</dt><dd>[Your Role]</dd><dt>Contribution</dt><dd>[Contribution]</dd></dl>
-      </div></article>
-    </div>
-  </div>
-</section>
+    <!-- ==================================================
+         1. NAVIGATION BAR
+    =================================================== -->
 
-<section id="labs" class="alt" aria-labelledby="labs-h">
-  <div class="wrap">
-    <div class="head"><h2 id="labs-h">Labs</h2></div>
-    <div class="grid">
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Lab 1: [Lab title] video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <div class="body">
-          <h3>Lab 1: [Lab title]</h3>
-          <p>[Short description]</p>
-          <p class="reflection"><strong>Reflection:</strong> [2–3 SENTENCES]</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Lab 2: [Lab title] video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <div class="body">
-          <h3>Lab 2: [Lab title]</h3>
-          <p>[Short description]</p>
-          <p class="reflection"><strong>Reflection:</strong> [2–3 SENTENCES]</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Lab 3: [Lab title] video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <div class="body">
-          <h3>Lab 3: [Lab title]</h3>
-          <p>[Short description]</p>
-          <p class="reflection"><strong>Reflection:</strong> [2–3 SENTENCES]</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+    <nav aria-label="Main navigation">
+        <div class="wrap">
 
-<section id="projects" aria-labelledby="projects-h">
-  <div class="wrap">
-    <div class="head"><h2 id="projects-h">Projects</h2></div>
-    <div class="panel">
-      <h3>[NAME]</h3>
-      <p><strong>Problem statement:</strong> [1–2 SENTENCES]</p>
-      <p><strong>Vulnerability solution:</strong> Six cases, each with a live code implementation, demo video and reflection.</p>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 1: Login Test video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <div class="body">
-          <h3>Case 1: Login Test</h3>
-          <p>Live code vulnerability implementation: [short description]</p>
-          <p class="reflection"><strong>Reflection:</strong> [2–3 SENTENCES]</p>
-          <a class="btn" href="https://github.com/your-username/your-repo" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 2: Data 1 video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <div class="body">
-          <h3>Case 2: Data 1</h3>
-          <p>Live code vulnerability implementation: [short description]</p>
-          <p class="reflection"><strong>Reflection:</strong> [2–3 SENTENCES]</p>
-          <a class="btn" href="https://github.com/your-username/your-repo" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 3: Data 2 video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <div class="body">
-          <h3>Case 3: Data 2</h3>
-          <p>Live code vulnerability implementation: [short description]</p>
-          <p class="reflection"><strong>Reflection:</strong> [2–3 SENTENCES]</p>
-          <a class="btn" href="https://github.com/your-username/your-repo" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 4: SQL Injection video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <div class="body">
-          <h3>Case 4: SQL Injection</h3>
-          <p>Live code vulnerability implementation: [short description]</p>
-          <p class="reflection"><strong>Reflection:</strong> [2–3 SENTENCES]</p>
-          <a class="btn" href="https://github.com/your-username/your-repo" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 5: Placeholder 1 video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <div class="body">
-          <h3>Case 5: Placeholder 1</h3>
-          <p>Live code vulnerability implementation: [short description]</p>
-          <p class="reflection"><strong>Reflection:</strong> [2–3 SENTENCES]</p>
-          <a class="btn" href="https://github.com/your-username/your-repo" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 6: Placeholder 2 video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <div class="body">
-          <h3>Case 6: Placeholder 2</h3>
-          <p>Live code vulnerability implementation: [short description]</p>
-          <p class="reflection"><strong>Reflection:</strong> [2–3 SENTENCES]</p>
-          <a class="btn" href="https://github.com/your-username/your-repo" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+            <a class="brand" href="#home">
 
-<section id="reflection" class="alt" aria-labelledby="reflection-h">
-  <div class="wrap">
-    <div class="head"><h2 id="reflection-h">Reflection &amp; Learning Journey</h2></div>
-    <p class="reflection-text">[3–4 SENTENCES] Replace this text with your overall reflection on what the group learned in Secure Programming.</p>
-  </div>
-</section>
+                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
 
-<section id="skills" aria-labelledby="skills-h">
-  <div class="wrap">
-    <div class="head"><h2 id="skills-h">Skills &amp; Tech Stack</h2></div>
-    <div class="placeholder"><p style="margin:0">[SQL Injection, Python, Room, Retrofit, Firebase Firestore, ML Kit, CameraX</p></div>
-  </div>
-</section>
+                WannaCry e-Portfolio
 
-<section id="resources" class="alt" aria-labelledby="resources-h" style="border-bottom:0">
-  <div class="wrap">
-    <div class="head"><h2 id="resources-h">Resources</h2></div>
-    <div class="panel" style="margin-bottom:0">
-      <ul class="list">
-        <li>[LIST OF APIS / LIBRARIES USED]</li>
-        <li><strong>AI assistance:</strong> Artificial Intelligence (AI) tools were used as supplementary resources during the development of this e-Portfolio. 
-        AI assistance was mainly used to support brainstorming, improve the clarity and structure of written content, and provide guidance on HTML, CSS, and 
-        JavaScript implementation. All content was reviewed, edited, and verified by the group members to ensure that the final work reflects our own understanding, 
-        contributions, and learning outcomes. AI was used as a supporting tool and not as a replacement for our own work and decision-making.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-</main>
+            </a>
 
-<footer>
-  <div class="wrap" style="text-align: center;">
-    <div>TTTN3133 Secure Programming · 2026</div>
-  </div>
-</footer>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#problem">Problem Statement</a></li>
+                <li><a href="#case-study">Vulnerability Case Study</a></li>
+                <li><a href="#reflection">Reflection &amp; Learning Journey</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+
+        </div>
+    </nav>
+
+
+    <!-- ==================================================
+         2. HOME / HERO SECTION
+    =================================================== -->
+
+    <header class="hero" id="home">
+        <div class="wrap">
+
+            <div class="hero-grid">
+
+                <div>
+
+                    <span class="eyebrow">
+                        TTTN3133 / Secure Programming / Group 4
+                    </span>
+
+                    <h1>Omni<span>Shop</span></h1>
+
+                    <h2>
+                        Cloud E-Commerce &amp; Merchant Microservice API
+                    </h2>
+
+                    <p>
+                        Exploring six web application vulnerabilities through
+                        security analysis, controlled exploitation, secure
+                        remediation and verification.
+                    </p>
+
+                    <div class="actions">
+
+                        <a class="btn" href="#case-study">
+                            Explore Case Study →
+                        </a>
+
+                        <a class="btn secondary" href="#problem">
+                            Problem Statement
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Course Information -->
+
+                <dl class="details">
+
+                    <dt>Course</dt>
+                    <dd>TTTN3133 Secure Programming</dd>
+
+                    <dt>Group / Case Study</dt>
+                    <dd>WannaCry · Group 4 · Case 6</dd>
+
+                    <dt>Instructor</dt>
+                    <dd>Ts. Dr. Nur Hanis Sabrina binti Suhaimi</dd>
+
+                    <dt>Academic Session</dt>
+                    <dd>Semester 1, 2026/2027</dd>
+
+                    <dt>University</dt>
+                    <dd>Universiti Kebangsaan Malaysia (UKM)</dd>
+
+                </dl>
+
+            </div>
+
+
+            <!-- Project Statistics -->
+
+            <div class="stats">
+
+                <div class="stat">
+                    <strong>06</strong>
+                    <span>Security Flaws</span>
+                </div>
+
+                <div class="stat">
+                    <strong>06</strong>
+                    <span>Demonstration Slots</span>
+                </div>
+
+                <div class="stat">
+                    <strong>04</strong>
+                    <span>Team Members</span>
+                </div>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <main>
+
+
+        <!-- ==================================================
+             3. GROUP MEMBERS
+        =================================================== -->
+
+        <section id="members">
+            <div class="wrap">
+
+                <div class="head">
+
+                    <span class="kicker">01 / The team</span>
+
+                    <h2>Group Members</h2>
+
+                    <p>Meet the WannaCry security team.</p>
+
+                </div>
+
+                <div class="grid members">
+
+
+                    <!-- Member 1: Nurain Umairah -->
+
+                    <article class="card member">
+
+                        <div class="avatar" aria-hidden="true">NU</div>
+
+                        <h3>NURAIN UMAIRAH BINTI ABDUL KADIR</h3>
+
+                        <p class="matric">A212603</p>
+
+                        <div class="role">Security Architect</div>
+
+                    </article>
+
+
+                    <!-- Member 2: Nur Aina Nabiha -->
+
+                    <article class="card member">
+
+                        <div class="avatar" aria-hidden="true">AN</div>
+
+                        <h3>NUR AINA NABIHA BINTI MUHD HISHAM</h3>
+
+                        <p class="matric">A212411</p>
+
+                        <div class="role">Systems and Ops Engineer</div>
+
+                    </article>
+
+
+                    <!-- Member 3: Nor Auni -->
+
+                    <article class="card member">
+
+                        <div class="avatar" aria-hidden="true">NA</div>
+
+                        <h3>NOR AUNI BINTI AZHAR</h3>
+
+                        <p class="matric">A212611</p>
+
+                        <div class="role">Web &amp; DB Auditor</div>
+
+                    </article>
+
+
+                    <!-- Member 4: Damia Irdina -->
+
+                    <article class="card member">
+
+                        <div class="avatar" aria-hidden="true">DI</div>
+
+                        <h3>DAMIA IRDINA BINTI MOHD HAFIZ</h3>
+
+                        <p class="matric">A209766</p>
+
+                        <div class="role">API &amp; Crypto Specialist</div>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             4. PROBLEM STATEMENT
+        =================================================== -->
+
+        <section class="alt" id="problem">
+            <div class="wrap">
+
+                <div class="head">
+
+                    <span class="kicker">02 / The challenge</span>
+
+                    <h2>Problem Statement</h2>
+
+                    <p>
+                        Understanding the security challenges within OmniShop.
+                    </p>
+
+                </div>
+
+                <div class="grid problem-grid">
+
+
+                    <!-- System Background -->
+
+                    <article class="card problem-card">
+
+                        <div class="iconbox">
+
+                            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                <path d="M3 3h2l3 12h11l2-8H6"/>
+                                <circle cx="9" cy="20" r="1"/>
+                                <circle cx="18" cy="20" r="1"/>
+                            </svg>
+
+                        </div>
+
+                        <h3>System Background</h3>
+
+                        <p>
+                            OmniShop is a cloud-based multi-merchant marketplace.
+                            Its original architecture connects a Single-Page
+                            Application to backend microservices.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Security Challenges -->
+
+                    <article class="card problem-card">
+
+                        <div class="iconbox">
+
+                            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                <path d="M12 3 2 21h20L12 3z"/>
+                                <path d="M12 9v4m0 4h.01"/>
+                            </svg>
+
+                        </div>
+
+                        <h3>Security Challenges</h3>
+
+                        <p>
+                            Six security flaws expose customer and merchant data
+                            to unauthorized access, unsafe file uploads, query
+                            manipulation and unauthorized changes.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Our Approach -->
+
+                    <article class="card problem-card">
+
+                        <div class="iconbox">
+
+                            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+
+                        </div>
+
+                        <h3>Our Approach</h3>
+
+                        <p>
+                            A controlled PHP prototype using HTML, CSS,
+                            JavaScript and SQLite enables us to analyse,
+                            demonstrate, mitigate and verify each flaw.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Project Objectives -->
+
+                <div class="objectives">
+
+                    <h3>Project Objectives</h3>
+
+                    <div class="step">
+                        <b>01</b>
+                        Identify
+                    </div>
+
+                    <div class="step">
+                        <b>02</b>
+                        Demonstrate
+                    </div>
+
+                    <div class="step">
+                        <b>03</b>
+                        Mitigate
+                    </div>
+
+                    <div class="step">
+                        <b>04</b>
+                        Verify
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             5. VULNERABILITY CASE STUDY
+        =================================================== -->
+
+        <section id="case-study">
+            <div class="wrap">
+
+                <div class="head">
+
+                    <span class="kicker">03 / Security case study</span>
+
+                    <h2>Security Vulnerability Analysis &amp; Demonstrations</h2>
+
+                    <p>
+                        Six security flaws, with before-and-after demonstrations
+                        and secure remediation.
+                    </p>
+
+                </div>
+
+                <div class="grid cases">
+
+
+                    <!-- ======================================
+                         FLAW 1: DOM-BASED XSS
+                    ======================================= -->
+
+                    <article class="card case">
+
+                        <!-- Replace video contents with YouTube iframe -->
+
+                        <div class="video">
+
+                            <span class="video-tag">FLAW 01</span>
+
+                            <div class="video-placeholder">
+
+                                <span class="play">
+
+                                    <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                        <path d="m9 5 11 7-11 7z"/>
+                                    </svg>
+
+                                </span>
+
+                                Demonstration Video 1
+
+                                <small>
+                                    Before &amp; After Mitigation · Pending video
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="case-body">
+
+                            <h3>DOM-Based Cross-Site Scripting (XSS)</h3>
+
+                            <p class="presenter">
+                                Presented by: Nor Auni
+                            </p>
+
+
+                            <!-- Vulnerability -->
+
+                            <div class="fact">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <rect x="7" y="7" width="10" height="13" rx="5"/>
+                                    <path d="m9 7-2-4m8 4 2-4M3 10h4m10 0h4M3 16h4m10 0h4M12 10v10"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Vulnerability</strong>
+
+                                    <p>
+                                        Untrusted URL fragment content is inserted
+                                        into the DOM using unsafe HTML handling.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Security Impact -->
+
+                            <div class="fact">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <path d="M12 3 2 21h20L12 3z"/>
+                                    <path d="M12 9v4m0 4h.01"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Security Impact</strong>
+
+                                    <p>
+                                        Malicious scripts may execute in a
+                                        user's browser.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Mitigation -->
+
+                            <div class="fact fix">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Mitigation</strong>
+
+                                    <p>
+                                        Use safe DOM methods such as
+                                        textContent and createTextNode.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         FLAW 2: IDOR
+                    ======================================= -->
+
+                    <article class="card case">
+
+                        <!-- Replace video contents with YouTube iframe -->
+
+                        <div class="video">
+
+                            <span class="video-tag">FLAW 02</span>
+
+                            <div class="video-placeholder">
+
+                                <span class="play">
+
+                                    <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                        <path d="m9 5 11 7-11 7z"/>
+                                    </svg>
+
+                                </span>
+
+                                Demonstration Video 2
+
+                                <small>
+                                    Before &amp; After Mitigation · Pending video
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="case-body">
+
+                            <h3>
+                                Insecure Direct Object Reference (IDOR)
+                                on Invoices &amp; Orders
+                            </h3>
+
+                            <p class="presenter">
+                                Presented by: Nurain Umairah
+                            </p>
+
+                            <div class="fact">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <rect x="7" y="7" width="10" height="13" rx="5"/>
+                                    <path d="m9 7-2-4m8 4 2-4M3 10h4m10 0h4M3 16h4m10 0h4M12 10v10"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Vulnerability</strong>
+
+                                    <p>
+                                        Invoice retrieval verifies authentication
+                                        but does not check order ownership.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="fact">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <path d="M12 3 2 21h20L12 3z"/>
+                                    <path d="M12 9v4m0 4h.01"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Security Impact</strong>
+
+                                    <p>
+                                        Unauthorized access to other customers'
+                                        invoices and personal information.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="fact fix">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Mitigation</strong>
+
+                                    <p>
+                                        Enforce server-side ownership verification
+                                        using the order ID and authenticated user ID.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         FLAW 3: AVATAR UPLOAD & WEB SHELL
+                    ======================================= -->
+
+                    <article class="card case">
+
+                        <!-- Replaced (ni dah di replace) video contents with YouTube iframe -->
+
+                        <div class="video">
+
+                        <iframe
+                            src="https://www.youtube.com/embed/g7FesU93ij4"
+                            title="Flaw 3: Avatar Upload and Web Shell"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                          </iframe>
+
+                        </div>
+
+                        <div class="case-body">
+
+                            <h3>Avatar Upload &amp; Web Shell</h3>
+
+                            <p class="presenter">
+                                Presented by: Nur Aina Nabiha binti Muhd Hisham
+                            </p>
+
+                            <div class="fact">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <rect x="7" y="7" width="10" height="13" rx="5"/>
+                                    <path d="m9 7-2-4m8 4 2-4M3 10h4m10 0h4M3 16h4m10 0h4M12 10v10"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Vulnerability</strong>
+
+                                    <p>
+                                        Insufficient server-side file validation
+                                        and insecure storage of uploaded avatars.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="fact">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <path d="M12 3 2 21h20L12 3z"/>
+                                    <path d="M12 9v4m0 4h.01"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Security Impact</strong>
+
+                                    <p>
+                                        Unauthorized executable file uploads
+                                        may lead to server-side code execution.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="fact fix">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Mitigation</strong>
+
+                                    <p>
+                                        Server-side file validation, randomized
+                                        filenames, storage outside the web root
+                                        and controlled image delivery.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         FLAW 4: PERMISSIVE CORS
+                    ======================================= -->
+
+                    <article class="card case">
+
+                        <!-- Replace video contents with YouTube iframe -->
+
+                        <div class="video">
+
+                            <span class="video-tag">FLAW 04</span>
+
+                            <div class="video-placeholder">
+
+                                <span class="play">
+
+                                    <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                        <path d="m9 5 11 7-11 7z"/>
+                                    </svg>
+
+                                </span>
+
+                                Demonstration Video 4
+
+                                <small>
+                                    Before &amp; After Mitigation · Pending video
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="case-body">
+
+                            <h3>Permissive CORS Configuration</h3>
+
+                            <p class="presenter">
+                                Presented by: Damia Irdina
+                            </p>
+
+                            <div class="fact">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <rect x="7" y="7" width="10" height="13" rx="5"/>
+                                    <path d="m9 7-2-4m8 4 2-4M3 10h4m10 0h4M3 16h4m10 0h4M12 10v10"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Vulnerability</strong>
+
+                                    <p>
+                                        Insecure cross-origin configuration
+                                        allows access from untrusted origins.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="fact">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <path d="M12 3 2 21h20L12 3z"/>
+                                    <path d="M12 9v4m0 4h.01"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Security Impact</strong>
+
+                                    <p>
+                                        Untrusted websites may access sensitive
+                                        merchant API responses.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="fact fix">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Mitigation</strong>
+
+                                    <p>
+                                        Restrict cross-origin access to trusted
+                                        origins and enforce secure credential handling.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         FLAW 5: SQL INJECTION
+                    ======================================= -->
+
+                    <article class="card case">
+
+                        <!-- Replace video contents with YouTube iframe -->
+
+                        <div class="video">
+
+                            <span class="video-tag">FLAW 05</span>
+
+                            <div class="video-placeholder">
+
+                                <span class="play">
+
+                                    <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                        <path d="m9 5 11 7-11 7z"/>
+                                    </svg>
+
+                                </span>
+
+                                Demonstration Video 5
+
+                                <small>
+                                    Before &amp; After Mitigation · Pending video
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="case-body">
+
+                            <h3>SQL Injection in ORDER BY Clause</h3>
+
+                            <p class="presenter">
+                                Presented by: Damia Irdina
+                            </p>
+
+                            <div class="fact">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <rect x="7" y="7" width="10" height="13" rx="5"/>
+                                    <path d="m9 7-2-4m8 4 2-4M3 10h4m10 0h4M3 16h4m10 0h4M12 10v10"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Vulnerability</strong>
+
+                                    <p>
+                                        User-controlled sort parameters are
+                                        directly incorporated into SQL queries.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="fact">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <path d="M12 3 2 21h20L12 3z"/>
+                                    <path d="M12 9v4m0 4h.01"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Security Impact</strong>
+
+                                    <p>
+                                        Database queries may be manipulated
+                                        and sensitive data exposed.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="fact fix">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Mitigation</strong>
+
+                                    <p>
+                                        Map allowed sort parameters to
+                                        predefined SQL expressions.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         FLAW 6: CSRF
+                    ======================================= -->
+
+                    <article class="card case">
+
+                        <!-- Replace video contents with YouTube iframe -->
+
+                        <div class="video">
+
+                            <span class="video-tag">FLAW 06</span>
+
+                            <div class="video-placeholder">
+
+                                <span class="play">
+
+                                    <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                        <path d="m9 5 11 7-11 7z"/>
+                                    </svg>
+
+                                </span>
+
+                                Demonstration Video 6
+
+                                <small>
+                                    Before &amp; After Mitigation · Pending video
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="case-body">
+
+                            <h3>Cross-Site Request Forgery (CSRF)</h3>
+
+                            <p class="presenter">
+                                Presented by: Nor Auni
+                            </p>
+
+                            <div class="fact">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <rect x="7" y="7" width="10" height="13" rx="5"/>
+                                    <path d="m9 7-2-4m8 4 2-4M3 10h4m10 0h4M3 16h4m10 0h4M12 10v10"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Vulnerability</strong>
+
+                                    <p>
+                                        Merchant payout settings lack
+                                        anti-CSRF token verification.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="fact">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <path d="M12 3 2 21h20L12 3z"/>
+                                    <path d="M12 9v4m0 4h.01"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Security Impact</strong>
+
+                                    <p>
+                                        Unauthorized changes to merchant
+                                        bank or payout information.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="fact fix">
+
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+
+                                <div>
+
+                                    <strong>Mitigation</strong>
+
+                                    <p>
+                                        Generate and verify session-bound
+                                        anti-CSRF tokens for sensitive requests.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p class="note">
+                    All demonstrations are intended for academic purposes
+                    in a controlled development environment.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             6. REFLECTION & LEARNING JOURNEY
+        =================================================== -->
+
+        <section class="alt" id="reflection">
+            <div class="wrap">
+
+                <div class="head">
+
+                    <span class="kicker">04 / Our experience</span>
+
+                    <h2>Reflection &amp; Learning Journey</h2>
+
+                    <p>
+                        From understanding vulnerabilities to developing
+                        more secure applications.
+                    </p>
+
+                </div>
+
+                <div class="journey">
+
+
+                    <!-- Key Takeaway -->
+
+                    <article class="takeaway">
+
+                        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+
+                        <h3>
+                            Security is part of development,
+                            not an afterthought.
+                        </h3>
+
+                        <p>
+                            Building vulnerable and secured versions helped
+                            us connect secure programming principles with
+                            practical application development.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Learning Timeline -->
+
+                    <ol class="timeline">
+
+                        <li>
+
+                            <b>01</b>
+
+                            <h3>Understanding Vulnerabilities</h3>
+
+                            <p>
+                                Identified six security flaws, their root
+                                causes and potential impacts.
+                            </p>
+
+                        </li>
+
+                        <li>
+
+                            <b>02</b>
+
+                            <h3>Practical Exploration</h3>
+
+                            <p>
+                                Reproduced security issues within a controlled
+                                prototype and investigated application behaviour.
+                            </p>
+
+                        </li>
+
+                        <li>
+
+                            <b>03</b>
+
+                            <h3>Secure Development &amp; Collaboration</h3>
+
+                            <p>
+                                Implemented fixes, collaborated through GitHub
+                                and tested legitimate and unauthorized requests.
+                            </p>
+
+                        </li>
+
+                        <li>
+
+                            <b>04</b>
+
+                            <h3>Lessons Learned</h3>
+
+                            <p>
+                                Recognised the importance of server-side
+                                validation, authorization, secure configuration
+                                and continuous testing.
+                            </p>
+
+                        </li>
+
+                    </ol>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             7. RESOURCES
+        =================================================== -->
+
+        <section id="resources">
+            <div class="wrap">
+
+                <div class="head">
+
+                    <span class="kicker">05 / Documentation</span>
+
+                    <h2>Resources</h2>
+
+                    <p>
+                        Project documentation, source code and
+                        supporting materials.
+                    </p>
+
+                </div>
+
+                <div class="grid resources">
+
+
+                    <!-- Project Report -->
+
+                    <article class="card resource">
+
+                        <div class="iconbox">
+
+                            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                <path d="M6 2h8l4 4v16H6zM14 2v5h4M9 12h6m-6 4h6"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Project Report</h3>
+
+                            <p>Full project documentation</p>
+
+                        </div>
+
+                        <!-- Replace with actual report link -->
+
+                        <span class="pending">Pending link</span>
+
+                    </article>
+
+
+                    <!-- GitHub Repository -->
+
+                    <article class="card resource">
+
+                        <div class="iconbox">
+
+                            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h3>GitHub Repository</h3>
+
+                            <p>Vulnerable and secured source code</p>
+
+                        </div>
+
+                        <a href="https://github.com/nvtwo/nvtwo.github.io-eportfolio"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="pending"
+                          style="color: var(--blue); font-weight: 700;">
+                          View Repository ↗
+                        </a>
+
+                    </article>
+
+
+                    <!-- README Documentation -->
+
+                    <article class="card resource">
+
+                        <div class="iconbox">
+
+                            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                <path d="M12 5v16M3 4h5l4 2 4-2h5v15h-5l-4 2-4-2H3z"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h3>README Documentation</h3>
+
+                            <p>Project overview and repository structure</p>
+
+                        </div>
+
+                        <!-- Replace with actual README link -->
+
+                        <span class="pending">Pending link</span>
+
+                    </article>
+
+
+                    <!-- Setup Guide -->
+
+                    <article class="card resource">
+
+                        <div class="iconbox">
+
+                            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="m6 9 4 3-4 3m7 0h5"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Setup Guide</h3>
+
+                            <p>Installation and execution instructions</p>
+
+                        </div>
+
+                        <!-- Replace with actual setup guide link -->
+
+                        <span class="pending">Pending link</span>
+
+                    </article>
+
+                </div>
+
+
+                <div class="support">
+
+
+                    <!-- Supporting References -->
+
+                    <article class="card">
+
+                        <h3>Supporting References</h3>
+
+                        <ul>
+
+                            <li>
+                                <a href="https://owasp.org/www-project-top-ten/">
+                                    OWASP Top 10
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://cheatsheetseries.owasp.org/">
+                                    OWASP Cheat Sheet Series
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://cwe.mitre.org/">
+                                    MITRE CWE
+                                </a>
+                            </li>
+
+                            <li>
+
+                                <a href="https://www.php.net/docs.php">
+                                    PHP Documentation
+                                </a>
+
+                                ·
+
+                                <a href="https://www.sqlite.org/docs.html">
+                                    SQLite Documentation
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+                    <!-- AI Usage Transparency -->
+
+                    <article class="card">
+
+                        <h3>AI Usage Transparency</h3>
+
+                        <p>
+                            AI tools were used to support brainstorming,
+                            content organisation and HTML/CSS development.
+                            Group members are responsible for reviewing and
+                            verifying the final content. AI supports, rather
+                            than replaces, independent work and decision-making.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ==================================================
+         8. FOOTER
+    =================================================== -->
+
+    <footer>
+
+        <div class="wrap">
+
+            <strong>
+                WannaCry · TTTN3133 Secure Programming
+            </strong>
+
+            <span>
+                FTSM, UKM · 2026/2027 · Academic project
+            </span>
+
+        </div>
+
+    </footer>
+
 </body>
+
 </html>
